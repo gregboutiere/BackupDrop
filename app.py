@@ -588,7 +588,48 @@ class BackupDropApp(QWidget):
         self.add_log(f"Erreurs   : {stats.errors}")
 
 
+def packaging_smoke_test(report_path):
+    """Exercise the frozen GUI and its real worker without touching user folders."""
+    import tempfile
+    import time
+
+    global CONFIG_FILE
+    with tempfile.TemporaryDirectory(prefix="backupdrop-smoke-") as tmp:
+        root = Path(tmp)
+        CONFIG_FILE = root / "config.json"
+        source, destination = root / "source", root / "destination"
+        source.mkdir()
+        destination.mkdir()
+        payload = b"BackupDrop portable smoke test"
+        (source / "sample.txt").write_bytes(payload)
+        qt = QApplication(["BackupDrop"])
+        qt.setStyle("Fusion")
+        window = BackupDropApp()
+        window.show()
+        qt.processEvents()
+        window.source_zone.set_path(str(source))
+        window.destination_zone.set_path(str(destination))
+        window.sync_button.click()
+        deadline = time.monotonic() + 10
+        while not window.sync_button.isEnabled() and time.monotonic() < deadline:
+            qt.processEvents()
+            time.sleep(0.01)
+        if not window.worker or not window.worker.wait(1000):
+            raise RuntimeError("Backup worker did not finish")
+        if (destination / "sample.txt").read_bytes() != payload or window.percent.text() != "100 %":
+            raise RuntimeError("Packaged backup failed")
+        window.close()
+    report_path.write_text("OK\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--packaging-smoke-test"]:
+        import os
+        report = os.environ.get("BACKUPDROP_SMOKE_REPORT")
+        if not report:
+            sys.exit(2)
+        packaging_smoke_test(Path(report))
+        sys.exit(0)
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
     window = BackupDropApp()
