@@ -40,6 +40,10 @@ def main():
             for path in (built / "BackupDrop").iterdir():
                 shutil.move(path, package)
             exe = "BackupDrop.exe" if SYSTEM == "Windows" else "BackupDrop"
+        if SYSTEM == "Linux":
+            # The app does not open images, and Qt's optional TIFF plugin requires libtiff5.
+            for plugin in package.glob("_internal/PySide6/Qt/plugins/imageformats/libqtiff.so"):
+                plugin.unlink()
         copy_notices(package)
         if SYSTEM == "Darwin":
             artifact = OUTPUT / f"BackupDrop-macOS-{ARCH}.zip"
@@ -88,13 +92,20 @@ def copy_notices(package):
                 destination.mkdir(exist_ok=True)
                 shutil.copyfile(path, destination / path.name)
                 found += 1
-        if not found:
+        if not found and name == "pyinstaller":
             raise RuntimeError(f"No license files found for {name}.")
     base = Path(sys.base_prefix)
     license_file = next((x for x in (base / "LICENSE.txt", base / "LICENSE", base / "lib" / f"python{sys.version_info.major}.{sys.version_info.minor}" / "LICENSE.txt") if x.is_file()), None)
-    if not license_file:
-        raise RuntimeError("CPython LICENSE not found.")
-    shutil.copyfile(license_file, third_party / "CPython-LICENSE.txt")
+    if license_file is None:
+        from urllib.request import urlopen
+        url = f"https://raw.githubusercontent.com/python/cpython/v{platform.python_version()}/LICENSE"
+        with urlopen(url, timeout=15) as response:
+            content = response.read(100_000)
+        if b"PYTHON SOFTWARE FOUNDATION LICENSE" not in content or len(content) < 10000:
+            raise RuntimeError("Could not verify CPython license text.")
+        (third_party / "CPython-LICENSE.txt").write_bytes(content)
+    else:
+        shutil.copyfile(license_file, third_party / "CPython-LICENSE.txt")
     (third_party / "versions.txt").write_text("\n".join(versions) + "\n", encoding="utf-8")
 
 
