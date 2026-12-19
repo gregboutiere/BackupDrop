@@ -1,0 +1,31 @@
+# BackupDrop — Licence d’utilisation gratuite
+
+**© 2026 Grégory Boutière. Tous droits réservés sur le code original de BackupDrop, sous réserve des autorisations ci-dessous.**
+
+## 1. Ce que la licence autorise
+
+Grégory Boutière vous accorde gratuitement un droit non exclusif d’installer et d’utiliser les versions officielles de BackupDrop qu’il met à disposition sous cette licence, ainsi que les versions officielles déjà publiées, y compris en exécutant le code source officiel non modifié pour ces usages. Vous pouvez l’utiliser à titre personnel, associatif, éducatif ou professionnel, y compris pour des prestations rémunérées, des expositions payantes et des installations commerciales. Aucune redevance n’est due à Grégory Boutière pour ces usages.
+
+Vous pouvez utiliser le logiciel sur les postes dont vous disposez légalement, y compris sur plusieurs postes au sein de votre organisation, et conserver les copies nécessaires à votre propre utilisation et à vos sauvegardes. Une organisation peut autoriser les personnes qui travaillent pour elle à utiliser le logiciel pour ses activités.
+
+## 2. Vos fichiers et vos sauvegardes
+
+Cette licence n’impose aucune redevance ni obligation de créditer BackupDrop sur vos fichiers et sauvegardes. Vous gardez vos droits sur vos données et restez libre d’utiliser, de partager et de restaurer les fichiers sauvegardés, sous réserve des droits de tiers. Grégory Boutière ne revendique aucun droit sur vos fichiers du seul fait qu’ils ont été copiés avec le logiciel.
+
+## 3. Ce que Grégory Boutière conserve
+
+Cette licence ne transfère aucun droit de propriété sur le code original de BackupDrop. Elle n’autorise pas à redistribuer, revendre ou sous-licencier l’application, son code original ou une version modifiée, ni à intégrer tout ou partie du code original dans un autre produit. Pour recommander le logiciel, vous pouvez partager le lien vers son téléchargement officiel. Un autre usage du code original nécessite l’autorisation écrite de Grégory Boutière, sauf droit accordé par la loi ou par les conditions applicables de l’hébergeur.
+
+Ces limites ne s’appliquent pas aux fichiers que vous créez avec le logiciel, ni aux droits qui vous sont accordés sur les composants tiers par leurs propres licences, notamment les droits de modification et de remplacement des bibliothèques LGPL et de rétro-ingénierie pour déboguer ces modifications.
+
+## 4. Composants tiers
+
+BackupDrop utilise des composants tiers qui restent soumis à leurs propres licences. Les notices fournies avec chaque distribution précisent les composants embarqués, leurs licences et, lorsque ces licences l’exigent, la manière d’obtenir leurs sources correspondantes ou de remplacer les bibliothèques concernées.
+
+La présente licence ne réduit aucun droit accordé par une licence tierce. En cas de conflit, la licence tierce prévaut pour le composant ou le code qu’elle couvre.
+
+## 5. Assistance, garanties et droits impératifs
+
+Le logiciel est fourni sans engagement de maintenance, d’assistance ou de compatibilité avec un matériel particulier, sauf engagement distinct. Vérifiez régulièrement l’intégrité de vos sauvegardes et conservez une copie indépendante de vos données importantes.
+
+Rien dans ce texte ne limite les garanties, recours ou autres droits que la loi applicable ne permet pas d’exclure, notamment les droits impératifs liés à l’utilisation et à l’interopérabilité des logiciels.

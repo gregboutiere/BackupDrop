@@ -39,3 +39,9 @@ py -m venv .venv
 Run the tests with `python -m unittest -v` in the same environment. Tests use temporary folders, never your real backup settings.
 
 The application stores the last two folder paths locally in `~/.backupdrop_config.json`. That file is not part of the repository. PySide6 Essentials is a third-party dependency installed separately when running from source. See [third-party notices](docs/THIRD-PARTY.md) for the portable distributions.
+
+## License and credits
+
+**© 2026 Grégory Boutière.** BackupDrop is free for personal and professional use, including paid work. The original code is not open source. The [BackupDrop free-use license](LICENSE) permits use of official versions, including running the unmodified official source locally, but does not grant permission to redistribute, resell or reuse the original application code in another product without written permission, subject to statutory rights and GitHub's terms. It also grants free use of previously published official releases. Your backed-up files remain yours.
+
+Third-party components retain their own licenses, including Qt / PySide6 under LGPL-3.0 as applicable. See [third-party notices](docs/THIRD-PARTY.md) for rights, sources and library replacement instructions.

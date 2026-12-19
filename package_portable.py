@@ -75,6 +75,7 @@ def main():
 
 
 def copy_notices(package):
+    shutil.copyfile(ROOT / "LICENSE", package / "LICENSE")
     third_party = package / "Third-party"
     third_party.mkdir()
     shutil.copyfile(ROOT / "docs" / "THIRD-PARTY.md", third_party / "README.md")
